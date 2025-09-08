@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YTDownloader - Download YouTube Videos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            color: #ff0000;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .download-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            background: #ff0000;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #cc0000;
+        }
+        
+        .format-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .format-btn {
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .format-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .format-btn.active {
+            background: #ff0000;
+            border-color: #ff0000;
+        }
+        
+        .video-preview {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .video-placeholder {
+            width: 100%;
+            max-width: 480px;
+            height: 270px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .video-info {
+            margin-top: 20px;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .video-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .video-details {
+            display: flex;
+            justify-content: space-between;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .how-to-use {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        .how-to-use h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #fdbb2d;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        .warning {
+            color: #fdbb2d;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .input-group {
+                flex-direction: column;
+            }
+            
+            input[type="text"] {
+                border-radius: 8px;
+                margin-bottom: 10px;
+            }
+            
+            button {
+                border-radius: 8px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-youtube"></i>
+            </div>
+            <h1>YTDownloader</h1>
+            <p class="subtitle">Download YouTube videos quickly and easily</p>
+        </header>
+        
+        <div class="download-box">
+            <div class="input-group">
+                <input type="text" id="video-url" placeholder="Paste YouTube URL here...">
+                <button id="fetch-btn"><i class="fas fa-download"></i> Download</button>
+            </div>
+            
+            <div class="format-options">
+                <div class="format-btn active">MP4 (720p)</div>
+                <div class="format-btn">MP4 (1080p)</div>
+                <div class="format-btn">MP4 (4K)</div>
+                <div class="format-btn">MP3 (Audio)</div>
+            </div>
+            
+            <div class="video-preview">
+                <div class="video-placeholder">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                
+                <div class="video-info">
+                    <div class="video-title">Video title will appear here</div>
+                    <div class="video-details">
+                        <span class="duration">Duration: --:--</span>
+                        <span class="quality">Quality: -</span>
+                        <span class="size">Size: - MB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="how-to-use">
+            <h2>How to Use</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3>Step 1</h3>
+                    <p>Copy YouTube video URL</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-paste"></i>
+                    </div>
+                    <h3>Step 2</h3>
+                    <p>Paste URL in the input field</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Step 3</h3>
+                    <p>Select format and download</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 YTDownloader - For personal use only</p>
+            <p class="warning">Please respect copyright laws and YouTube's Terms of Service</p>
+        </footer>
+    </div>
+
+    <script>
+        // Format selection
+        const formatButtons = document.querySelectorAll('.format-btn');
+        formatButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                formatButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            });
+        });
+        
+        // Simulate download button click
+        document.getElementById('fetch-btn').addEventListener('click', function() {
+            const url = document.getElementById('video-url').value;
+            if (!url) {
+                alert('Please enter a YouTube URL');
+                return;
+            }
+            
+            // This is just a simulation - actual downloading requires server-side processing
+            alert('In a real application, this would connect to a server to process the YouTube video. This is a frontend demo only.');
+            
+            // Simulate video info loading
+            const videoInfo = document.querySelector('.video-info');
+            videoInfo.querySelector('.video-title').textContent = 'Sample Video Title (Simulated)';
+            videoInfo.querySelector('.duration').textContent = 'Duration: 10:25';
+            videoInfo.querySelector('.quality').textContent = 'Quality: 720p';
+            videoInfo.querySelector('.size').textContent = 'Size: 125 MB';
+        });
+    </script>
+</body>
+</html>
